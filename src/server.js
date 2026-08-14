@@ -1,7 +1,7 @@
 import { createServer } from 'node:net';
 import { parseRequest, router } from './shared.js';
 
-createServer({highWaterMark: 20}, async (socket) => {
+createServer(async (socket) => {
   let buf = '';
 
   for await (const chunk of socket) {
