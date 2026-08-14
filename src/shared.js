@@ -28,7 +28,7 @@ export function router(socket, { path, method, headers }) {
     const jsonHeaders = JSON.stringify(headers);
     const resp = [
       'HTTP/1.1 200 OK',
-      'Content-Type: text/plain',
+      'Content-Type: application/json',
       `Content-Length: ${Buffer.byteLength(jsonHeaders)}`,
       `\r\n${jsonHeaders}`,
     ].join('\r\n');
