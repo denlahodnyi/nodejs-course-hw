@@ -1,0 +1,3 @@
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - fastify@5.11.3
