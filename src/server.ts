@@ -5,9 +5,11 @@ const { DB_URL } = process.env;
 
 const pool = DB_URL ? new Pool({ connectionString: DB_URL }) : null;
 
-const server = fastify({ logger: true });
+const server = fastify({ logger: {transport: {target: 'pino-pretty'}} });
 
 server.get('/health', () => ({ ok: true }));
+
+server.get('/', () => 'Hello World');
 
 server.get('/users', async (req, rep) => {
   if (!pool) {
